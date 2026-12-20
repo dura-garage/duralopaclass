@@ -1,13 +1,20 @@
 # दुरा भाषाको व्याकरण — डिजिटल पुस्तकालय
 
-A searchable, page-by-page digital reading experience for **दुरा भाषाको व्याकरण** (Language Commission, २०७९).
+A responsive, searchable, page-by-page digital reading experience for **दुरा भाषाको व्याकरण** (Language Commission, २०७९).
 
 ## Features
-- Extracted text from the supplied 178-page source PDF, organized into compact JSON page bundles.
-- Full-text search across available page text.
-- Chapter navigation, page jump, previous/next controls and keyboard navigation.
-- Responsive reading layout, adjustable text size and dark mode.
-- Original PDF page references retained for cross-checking.
+- Search across the extracted page text.
+- Nine chapter links, with chapter starts aligned to the book's table of contents.
+- Jump to a printed PDF page; missing extracted pages advance to the next available page.
+- Previous/next navigation, keyboard arrows, and a `/` shortcut to focus search.
+- Adjustable reading text size, dark mode, responsive layout, visible focus states, and screen-reader status messages.
+- Retry control and a clear error message if a data file cannot be loaded.
+- Original PDF page numbers retained.
+
+## Content coverage
+The source PDF has 178 pages. The current extracted dataset contains **169 page records**. The following PDF pages do not currently have extracted text records: **6, 7, 9, 49, 50, 174, 175 and 178**. These gaps are not silently represented as complete content. The book page count and the number of available text pages are therefore shown separately.
+
+PDF text extraction can misread Devanagari glyphs, punctuation, IPA symbols and complex tables. Figures, page layout and some tabular relationships are not represented faithfully in plain text. Use the original publication as the authority for exact orthography, phonetic symbols, tables and figures. The website preserves extracted text rather than silently rewriting linguistic data.
 
 ## Run locally
 No build step or dependencies are required. Serve the repository root with any static HTTP server:
@@ -18,10 +25,8 @@ python -m http.server 8000
 
 Then open http://localhost:8000.
 
-## Source and editorial note
-Source: *दुरा भाषाको व्याकरण*, भाषा आयोग, शङ्खमूल, काठमाडौं, प्रकाशन २०७९ असार.
+## Source
+*दुरा भाषाको व्याकरण*, भाषा आयोग, शङ्खमूल, काठमाडौं, प्रकाशन २०७९ असार.
 
-Text is extracted from the supplied PDF. PDF extraction can misread glyphs and complex tables; page layout, diagrams and some tabular relationships may not be represented perfectly in extracted text. Use the original publication as the authority for exact orthography, IPA symbols, tables and figures. The site preserves available extracted page text rather than silently rewriting linguistic data.
-
-## Deployment
-GitHub Pages can publish directly from the repository root (Settings → Pages → Deploy from a branch → main → /(root)).
+## GitHub Pages
+Publish from the repository root (Settings → Pages → Deploy from a branch → select the deployment branch → /(root)). The static data files are served from `public/data/`; the reader fetches them using relative URLs so the project works under a GitHub Pages repository path.
